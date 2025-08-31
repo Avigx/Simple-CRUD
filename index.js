@@ -61,6 +61,7 @@
 //     res.status(500).json({ message: error.message });
 //   }
 // });
+require('dotenv').config();
 const express = require("express");
 const mongoose = require("mongoose");
 const Product = require("./models/product.model.js");
@@ -84,13 +85,12 @@ app.get("/", (req, res) => {
 
 
 mongoose
-  .connect(
-    "mongodb+srv://avistudygg_db_user:QqxiOdeXWwuAdSJ5@backenddb.uetsbmd.mongodb.net/Node-API?retryWrites=true&w=majority&appName=BackendDB"
+  .connect(process.env.MONGO_URI
   )
   .then(() => {
     console.log("Connected to database!");
-    app.listen(3000, () => {
-      console.log("Server is running on port 3000 ");
+    app.listen(process.env.PORT, () => {
+      console.log(`Server is running on port ${process.env.PORT} `);
     });
   })
   .catch(() => {
